@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "files": [
+    {
+      "path": "Casks/tabagent-desktop.rb",
+      "size": 792,
+      "sha256": "f053d32375ad369f3feca62da8320fd21fe57f2c00cb103fa35e9b077afd469f"
+    },
+    {
+      "path": "Casks/tabagent-service.rb",
+      "size": 1531,
+      "sha256": "d94df7783ba798dc04ae10990b19b6d46e200fa6ae843b310aca141194693ec4"
+    },
+    {
+      "path": "Casks/tabagent_install_lock.rb",
+      "size": 3578,
+      "sha256": "57e89b476154a15c4ae9c4b32d654f3880480037c7ae4dc835d8267bf73be273"
+    },
+    {
+      "path": "Formula/tabagent-service.rb",
+      "size": 1580,
+      "sha256": "5daa11c472ec814fd4fd8ec58ab118585de4dd83f19596ca28adc2be86e4eaa5"
+    },
+    {
+      "path": "README.md",
+      "size": 316,
+      "sha256": "4debe285f2137af5cf04c8d22b002a28267c776e32d93b9fbf2e671cbca31979"
+    }
+  ]
+}

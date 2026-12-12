@@ -1,16 +1,16 @@
 # Official TabAgent Service macOS Cask template (tabagent-dev/homebrew-tap).
 cask "tabagent-service" do
   arch arm: "arm64", intel: "x86_64"
-  version "1.0.2"
+  version "1.0.3"
 
   on_arm do
-    sha256 "bdc252259265a493195eaea5e6304a21fec27af89f16cae2a01c57a1a6c65768"
+    sha256 "3a96fd77783b03bdb5864de30f30583bd9120fc3ed4c8ee77056ea71c42fffe2"
   end
   on_intel do
-    sha256 "f6e0ff560d2af32301149bd93b490a002be49bc389b018404cee2d9d1770d718"
+    sha256 "64c2fb0dfb23fab9a89c088e73bdacb750a00103577af272bdac3b568cdcd2e8"
   end
 
-  url "https://download.tabagent.dev/service/#{arch}/TabAgentService_#{version}_#{arch}_10f973127.dmg"
+  url "https://download.tabagent.dev/service/#{arch}/TabAgent-Service_#{version}_#{arch}_139615616.dmg"
   name "TabAgent Service"
   desc "Manage and run local AI Coding Agents with TabAgent Service"
   homepage "https://www.tabagent.dev/"

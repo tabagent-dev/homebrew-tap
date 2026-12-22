@@ -1,45 +1,35 @@
-# Official TabAgent Service macOS Cask template (tabagent-dev/homebrew-tap).
+# Official TabAgent Service macOS Cask (managed by TabAgent Dashboard).
+require_relative "../lib/tabagent_install_lock"
+
 cask "tabagent-service" do
   arch arm: "arm64", intel: "x86_64"
-  version "1.0.3"
+  version "1.1.0"
 
   on_arm do
-    sha256 "3a96fd77783b03bdb5864de30f30583bd9120fc3ed4c8ee77056ea71c42fffe2"
+    sha256 "c616f5a233510cb7c02c631e6afceed99dda6ae52c1112c1ef22f49ec3419170"
   end
   on_intel do
-    sha256 "64c2fb0dfb23fab9a89c088e73bdacb750a00103577af272bdac3b568cdcd2e8"
+    sha256 "c356c9a4d94e2484cac47e0c3cb35f90720411a1f1383d891e414324d8a25ecf"
   end
 
-  url "https://download.tabagent.dev/service/#{arch}/TabAgent-Service_#{version}_#{arch}_139615616.dmg"
+  url "https://download.tabagent.dev/service/#{arch}/TabAgent-Service_#{version}_#{arch}_fda870e02.dmg"
   name "TabAgent Service"
-  desc "Manage and run local AI Coding Agents with TabAgent Service"
+  desc "Background host service and CLI for TabAgent"
   homepage "https://www.tabagent.dev/"
 
   depends_on macos: ">= :ventura"
 
   app "TabAgent Service.app"
-  binary "#{appdir}/TabAgent Service.app/Contents/MacOS/bin/tabagent"
-
-  auto_updates true
 
   preflight do
-    require File.expand_path("tabagent_install_lock", __dir__)
-    TabagentInstallLock.hold!(File.join(appdir.to_s, "TabAgent Service.app"))
+    TabagentInstallLock.acquire(appdir)
   end
 
   postflight do
-    app_path = File.join(appdir.to_s, "TabAgent Service.app")
-    if File.directory?(app_path) && ENV["TABAGENT_SKIP_AUTOSTART"] != "1"
-      has_gui = system("/bin/launchctl", "print", "gui/#{Process.uid}", out: File::NULL, err: File::NULL)
-      if has_gui
-        system("/usr/bin/open", "-g", "-a", app_path, "--args", "--background")
-      else
-        opoo "TabAgent Service installed; open it from a macOS graphical session to start the background service and enable launch at login."
-      end
-    end
+    TabagentInstallLock.launch_if_gui(appdir)
+  ensure
+    TabagentInstallLock.release
   end
 
-  zap trash: [
-    "~/Library/LaunchAgents/cn.com.tabagent.agent.host.plist",
-  ]
+  auto_updates true
 end

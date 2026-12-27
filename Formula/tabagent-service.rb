@@ -2,16 +2,16 @@
 class TabagentService < Formula
   desc "Headless host daemon and CLI for TabAgent Service on Linux"
   homepage "https://www.tabagent.dev/"
-  version "1.1.0"
+  version "1.2.0"
 
   on_linux do
     on_arm do
-      url "https://download.tabagent.dev/service/linux-arm64/tabagent-service_1.1.0_linux-arm64_fda870e02.tar.gz"
-      sha256 "570aacaf4fbc1bd4482522dac3897097e6cc46f3bad3dbf930f20d97336b8db3"
+      url "https://download.tabagent.dev/service/linux-arm64/tabagent-service_1.2.0_linux-arm64_b3688aa9a.tar.gz"
+      sha256 "61262a8ab9d70b6308e4e067625d98b67efa605c5678ea8e1d28d10a030f9199"
     end
     on_intel do
-      url "https://download.tabagent.dev/service/linux-amd64/tabagent-service_1.1.0_linux-amd64_fda870e02.tar.gz"
-      sha256 "1e53a35a4e739bc739ddab3f67c0c23509e19e587d2b02b5d47e461ff1ff70b4"
+      url "https://download.tabagent.dev/service/linux-amd64/tabagent-service_1.2.0_linux-amd64_b3688aa9a.tar.gz"
+      sha256 "2fcad0b35aeb37db87f05628cbd525db6b7823e16aae7c9abb4d642d3f33fdb5"
     end
   end
 

@@ -1,16 +1,16 @@
 # Official TabAgent Desktop macOS Cask (managed by TabAgent Dashboard).
 cask "tabagent-desktop" do
   arch arm: "arm64", intel: "x86_64"
-  version "1.1.0"
+  version "1.2.0"
 
   on_arm do
-    sha256 "22142e11eaad14f19a6aa62e8127f9457a6e311f7bb0c5c36b547c0036c7f7e9"
+    sha256 "153d5ecab6797eedae5a282dd41056a0874adc3e94e826e6a513843e6596acb9"
   end
   on_intel do
-    sha256 "18742be0a03610f56e7049714b74e0ebfb44dc14caffbc681aa38d74ed10a3cb"
+    sha256 "f5404c0332057df323835842f54a585b2cd7d8f5a0455e5d96aef777fc4407b8"
   end
 
-  url "https://download.tabagent.dev/desktop/#{arch}/TabAgent-Desktop_#{version}_#{arch}_fda870e02.dmg"
+  url "https://download.tabagent.dev/desktop/#{arch}/TabAgent-Desktop_#{version}_#{arch}_b3688aa9a.dmg"
   name "TabAgent Desktop"
   desc "Unified desktop workspace for your AI Coding Agents and devices"
   homepage "https://www.tabagent.dev/"
